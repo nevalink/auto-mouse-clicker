@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106305593', 'ym');
+
+    ym(106305593, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/106305593" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let's Take a Quick Tour</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Background decoration */
+        .bg-decoration {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-decoration:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -200px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        }
+
+        .bg-decoration:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .bg-decoration:nth-child(3) {
+            width: 300px;
+            height: 300px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(34, 197, 94, 0.1) 0%, transparent 70%);
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .main-title {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff 0%, #c7d2fe 50%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .checkmark {
+            display: inline-block;
+            animation: bounceIn 0.8s ease 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Success Badge */
+        .success-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #22c55e;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        .success-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* Instruction Steps */
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .step:nth-child(1) { animation-delay: 0.3s; }
+        .step:nth-child(2) { animation-delay: 0.5s; }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        /* Bold highlighted text */
+        .bold {
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Highlighted numbers in text */
+        .highlight {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            background: linear-gradient(135deg, #E3392D 0%, #E3392D 100%);
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0 2px;
+            vertical-align: middle;
+        }
+
+        /* Image Container */
+        .image-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .step-image {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.6s ease 0.7s both;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: #6366f1;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 16px;
+            }
+
+            .main-title {
+                font-size: 28px;
+            }
+
+            .step {
+                padding: 24px;
+            }
+
+            .step-title {
+                font-size: 16px;
+            }
+        }
+        
+        .step-subtitle {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: left;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        /* Counter Styles */
+        .counter-wrapper {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 60px;
+        }
+
+        .click-counter {
+            font-size: 64px;
+            font-weight: 800;
+            color: #22c55e;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+            transition: transform 0.15s ease, color 0.15s ease;
+            user-select: none;
+        }
+
+        .click-counter.bump {
+            transform: scale(1.2);
+            color: #f97316;
+        }
+
+        .counter-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .click-button {
+            font-size: 72px;
+            font-weight: 700;
+            padding: 80px 80px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 20px 60px rgba(34, 197, 94, 0.5);
+            display: block;
+            width: 120%;
+            margin-left: -10%;
+            margin-right: -10%;
+            margin-bottom: 20px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            text-align: center;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        .click-button:hover {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(34, 197, 94, 0.5);
+        }
+
+        .click-button:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4);
+        }
+
+        .click-button.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .reset-button {
+            font-size: 14px;
+            font-weight: 600;
+            padding: 12px 28px;
+            background-color: transparent;
+            color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .reset-button:hover {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .reset-button:active {
+            transform: scale(0.96);
+        }
+
+        /* Collapsible section */
+        .collapsible-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 32px auto;
+            cursor: pointer;
+            user-select: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.2s;
+            width: fit-content;
+        }
+
+        .collapsible-toggle:hover {
+            color: #fff;
+        }
+
+        .collapsible-toggle .toggle-arrow {
+            display: inline-block;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            color: #6366f1;
+        }
+
+        .collapsible-toggle.open .toggle-arrow {
+            transform: rotate(90deg);
+        }
+
+        .collapsible-toggle .toggle-line {
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.15);
+            max-width: 120px;
+        }
+
+        .collapsible-content {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.5s ease;
+        }
+
+        .collapsible-content.open {
+            max-height: 9999px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Background Decorations -->
+    <div class="bg-decoration"></div>
+    <div class="bg-decoration"></div>
+    <div class="bg-decoration"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="main-title">
+                See how automatic clicking works<span class="checkmark">✅</span>
+            </h1>
+        </header>
+
+        <!-- Counter Section -->
+        <div class="counter-wrapper">
+            <div class="counter-label">Click Count</div>
+            <div id="clickCounter" class="click-counter">0</div>
+            <button id="testButton" class="click-button">Test This Click</button>
+            <button id="resetButton" class="reset-button">Reset Counter</button>
+        </div>
+
+        <!-- Collapsible toggle -->
+        <div class="collapsible-toggle" id="presetToggle">
+            <span class="toggle-line"></span>
+            <span class="toggle-arrow">▶</span>
+            <span>Ready to set up your first preset? Give it a try</span>
+            <span class="toggle-line"></span>
+        </div>
+
+        <!-- Collapsible content: steps + second counter -->
+        <div class="collapsible-content" id="presetContent">
+
+        <!-- Step 1 -->
+        <div class="step">
+            <div class="step-subtitle">First, Create a Preset</div>    
+            <p class="step-title">
+                Click the + button to create your first preset:
+            </p>
+            <div class="image-container">
+                <img src="start_add.png" alt="Pin the extension" class="step-image">
+            </div>
+            <p class="step-title">
+                Give your preset a name (e.g. My First Preset):
+            </p>
+             <div class="image-container">
+                <img src="start_preset_name.png" alt="Pin the extension" class="step-image">
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <div class="step-subtitle">Let's click the button</div>
+            <p class="step-title">
+                First, click Get to capture the button's coordinates. Then click the button you want to click:
+            </p>
+            <div class="image-container">
+                <img src="start_get.png" alt="Click the extension icon" class="step-image">
+            </div>
+            
+            <p class="step-title">
+                You'll see "Coordinates Captured!". Then return to the app to continue:
+            </p>
+            <div class="image-container">
+                <img src="start_coordinates_captured.png" alt="Click the extension icon" class="step-image">
+            </div>
+            
+            <p class="step-title">
+                Choose Type: Left Click, then press +Add Step:
+            </p>
+            <div class="image-container">
+                <img src="start_add_step.png" alt="Click the extension icon" class="step-image">
+            </div>
+            
+            <p class="step-title">
+                Save Sequence, then Start:
+            </p>
+            <div class="image-container">
+                <img src="start_add_save.png" alt="Click the extension icon" class="step-image">
+            </div>
+            
+             <p class="step-title">
+                Test the click to make sure it works. Get the coordinates of the "Test This Click" button, then click +Add Step. Finally, click Save Sequence and Start:
+            </p>
+            <div class="image-container">
+                <img src="start_arrow.png" alt="Click the extension icon" class="step-image">
+            </div>
+        </div>
+
+        <!-- Counter Section -->
+        <div class="counter-wrapper">
+            <div class="counter-label">Click Count</div>
+            <div id="clickCounter2" class="click-counter">0</div>
+            <button id="testButton2" class="click-button">Test This Click</button>
+            <button id="resetButton2" class="reset-button">Reset Counter</button>
+        </div>
+
+        </div><!-- /collapsible-content -->
+
+    </div>
+
+    <script>
+        (function() {
+            const btn = document.getElementById('testButton');
+            const resetBtn = document.getElementById('resetButton');
+            const counter = document.getElementById('clickCounter');
+
+            let clickCount = 0;
+            let animating = false;
+
+            function incrementCounter() {
+                clickCount++;
+                counter.innerText = clickCount;
+
+                if (!animating) {
+                    animating = true;
+                    counter.classList.add('bump');
+                    setTimeout(function() {
+                        counter.classList.remove('bump');
+                        animating = false;
+                    }, 150);
+                }
+            }
+
+            // Функция для сброса счётчика
+            function resetCounter() {
+                clickCount = 0;
+                counter.innerText = '0';
+
+                // Визуальный эффект сброса
+                counter.style.color = '#ef4444';
+                setTimeout(function() {
+                    counter.style.color = '#22c55e';
+                }, 200);
+            }
+
+            // Слушатели событий
+            btn.addEventListener('click', incrementCounter);
+            btn.addEventListener('touchend', function(e) {
+                e.preventDefault(); // предотвращаем двойной клик на мобильных
+                incrementCounter();
+            });
+
+            resetBtn.addEventListener('click', resetCounter);
+        })();
+
+        // Second counter
+        (function() {
+            var btn = document.getElementById('testButton2');
+            var resetBtn = document.getElementById('resetButton2');
+            var counter = document.getElementById('clickCounter2');
+            var clickCount = 0;
+            var animating = false;
+
+            function incrementCounter() {
+                clickCount++;
+                counter.innerText = clickCount;
+                if (!animating) {
+                    animating = true;
+                    counter.classList.add('bump');
+                    setTimeout(function() {
+                        counter.classList.remove('bump');
+                        animating = false;
+                    }, 150);
+                }
+            }
+
+            function resetCounter() {
+                clickCount = 0;
+                counter.innerText = '0';
+                counter.style.color = '#ef4444';
+                setTimeout(function() { counter.style.color = '#22c55e'; }, 200);
+            }
+
+            btn.addEventListener('click', incrementCounter);
+            btn.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                incrementCounter();
+            });
+            resetBtn.addEventListener('click', resetCounter);
+        })();
+
+        // Collapsible preset section
+        (function() {
+            var toggle = document.getElementById('presetToggle');
+            var content = document.getElementById('presetContent');
+
+            toggle.addEventListener('click', function() {
+                var isOpen = content.classList.contains('open');
+                if (!isOpen) {
+                    content.classList.add('open');
+                    toggle.classList.add('open');
+                    content.style.overflow = 'hidden';
+                    content.addEventListener('transitionend', function handler() {
+                        content.style.overflow = 'visible';
+                        content.removeEventListener('transitionend', handler);
+                    });
+                } else {
+                    content.style.overflow = 'hidden';
+                    content.classList.remove('open');
+                    toggle.classList.remove('open');
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>
