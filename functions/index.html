@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=106305593', 'ym');
+
+    ym(106305593, 'init', {ssr:true, webvisor:true, clickmap:true, referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/106305593" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Clicker Extension | Demo</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+            cursor: none;
+        }
+
+        /* Particles Container */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Custom Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+        }
+
+        .custom-cursor svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .custom-cursor.clicking {
+            transform: scale(0.85);
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            object-fit: contain;
+            filter: drop-shadow(0 4px 20px rgba(99, 102, 241, 0.3));
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #c7d2fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+        }
+
+        /* Demo Card */
+        .demo-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-title {
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .demo-title::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        .demo-subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .text-input:focus,
+        .text-input.active {
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.1);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+
+        .text-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .radio-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .radio-item.selected {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+        }
+
+        .radio-item.selected .radio-circle {
+            border-color: #6366f1;
+            background: #6366f1;
+        }
+
+        .radio-item.selected .radio-circle::after {
+            transform: scale(1);
+        }
+
+        .radio-circle {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            position: relative;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .radio-circle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.2s ease;
+        }
+
+        .radio-item.selected .radio-circle::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .radio-label {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Ripple effect for radio */
+        .radio-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .submit-btn:active,
+        .submit-btn.clicking {
+            transform: scale(0.98);
+        }
+
+        .submit-btn.success {
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        }
+
+        /* Download Button */
+        .download-btn {
+            width: 100%;
+            padding: 16px 24px;
+            background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 12px;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(6, 182, 212, 0.4);
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        /* Click Particles */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 999;
+        }
+
+        .particle-ring {
+            position: fixed;
+            pointer-events: none;
+            border: 2px solid;
+            border-radius: 50%;
+            z-index: 998;
+            animation: ringExpand 0.6s ease-out forwards;
+        }
+
+        @keyframes ringExpand {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Background decoration */
+        .bg-decoration {
+            position: fixed;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-decoration:nth-child(1) {
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            right: -200px;
+        }
+
+        .bg-decoration:nth-child(2) {
+            width: 500px;
+            height: 500px;
+            bottom: -150px;
+            left: -150px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .demo-card {
+                padding: 24px;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Decorations -->
+    <div class="bg-decoration"></div>
+    <div class="bg-decoration"></div>
+
+    <!-- Particles Container -->
+    <div id="particles-container"></div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor" id="cursor">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 4L10.5 20.5L13 13L20.5 10.5L4 4Z" fill="#6366f1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="logo.png" alt="Auto Clicker Extension" class="logo-icon">
+                <span class="logo-text">Auto Clicker Extension</span>
+            </div>
+            <p class="tagline">Smart click automation in real time</p>
+        </div>
+
+        <div class="demo-card">
+            <div class="demo-title">Live Demo</div>
+            <div class="demo-subtitle">Watch the automatic form filling in action</div>
+
+            <div class="form-group">
+                <label class="form-label">Text Field</label>
+                <input type="text" class="text-input" id="textInput" placeholder="Enter text..." readonly>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Select an option</label>
+                <div class="radio-group" id="radioGroup">
+                    <div class="radio-item" data-value="1">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">Option 1</span>
+                    </div>
+                    <div class="radio-item" data-value="2">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">Option 2</span>
+                    </div>
+                    <div class="radio-item" data-value="3">
+                        <div class="radio-circle"></div>
+                        <span class="radio-label">Option 3</span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="submit-btn" id="submitBtn">
+                <span>Submit</span>
+            </button>
+            <a href="https://chromewebstore.google.com/detail/auto-mouse-clicker/ngbiobigkhhmfklkcoifndgjahaaemcc" target="_blank" class="download-btn">
+                Get the Auto Mouse Clicker
+            </a>
+        </div>
+
+    </div> <!-- end of container -->
+
+    <script>
+        // State
+        let cursorX = window.innerWidth / 2;
+        let cursorY = window.innerHeight / 2;
+        let targetX = cursorX;
+        let targetY = cursorY;
+
+        // Elements
+        const cursor = document.getElementById('cursor');
+        const textInput = document.getElementById('textInput');
+        const radioItems = document.querySelectorAll('.radio-item');
+        const submitBtn = document.getElementById('submitBtn');
+        const particlesContainer = document.getElementById('particles-container');
+
+        // Cursor animation
+        function updateCursor() {
+            const dx = targetX - cursorX;
+            const dy = targetY - cursorY;
+            const speed = 0.08;
+            
+            cursorX += dx * speed;
+            cursorY += dy * speed;
+            
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            
+            requestAnimationFrame(updateCursor);
+        }
+        updateCursor();
+
+        // Move cursor to element
+        function moveTo(element) {
+            return new Promise(resolve => {
+                const rect = element.getBoundingClientRect();
+                targetX = rect.left + rect.width / 2;
+                targetY = rect.top + rect.height / 2;
+                
+                const distance = Math.hypot(targetX - cursorX, targetY - cursorY);
+                const duration = Math.max(300, distance * 1.5);
+                
+                setTimeout(resolve, duration);
+            });
+        }
+
+        // Create click particles
+        function createParticles(x, y) {
+            const colors = ['#6366f1', '#8b5cf6', '#a855f7', '#22c55e', '#f59e0b'];
+            const particleCount = 12;
+            
+            // Ring effect
+            const ring = document.createElement('div');
+            ring.className = 'particle-ring';
+            ring.style.left = x + 'px';
+            ring.style.top = y + 'px';
+            ring.style.width = '40px';
+            ring.style.height = '40px';
+            ring.style.borderColor = colors[Math.floor(Math.random() * colors.length)];
+            particlesContainer.appendChild(ring);
+            setTimeout(() => ring.remove(), 600);
+            
+            // Particles
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                const size = Math.random() * 8 + 4;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const angle = (i / particleCount) * Math.PI * 2;
+                const velocity = Math.random() * 80 + 40;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.background = color;
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.boxShadow = `0 0 ${size}px ${color}`;
+                
+                particlesContainer.appendChild(particle);
+                
+                // Animate
+                const animation = particle.animate([
+                    { 
+                        transform: 'translate(-50%, -50%) scale(1)',
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`,
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 600 + Math.random() * 200,
+                    easing: 'cubic-bezier(0, 0.55, 0.45, 1)'
+                });
+                
+                animation.onfinish = () => particle.remove();
+            }
+        }
+
+        // Click effect
+        function clickAt(element) {
+            return new Promise(resolve => {
+                cursor.classList.add('clicking');
+                
+                const rect = element.getBoundingClientRect();
+                const x = rect.left + rect.width / 2;
+                const y = rect.top + rect.height / 2;
+                
+                createParticles(x, y);
+                
+                setTimeout(() => {
+                    cursor.classList.remove('clicking');
+                    resolve();
+                }, 150);
+            });
+        }
+
+        // Type text
+        async function typeText(element, text) {
+            element.classList.add('active');
+            element.value = '';
+            
+            for (let i = 0; i < text.length; i++) {
+                await new Promise(resolve => setTimeout(resolve, 80));
+                element.value += text[i];
+            }
+            
+            await new Promise(resolve => setTimeout(resolve, 200));
+            element.classList.remove('active');
+        }
+
+        // Select radio
+        function selectRadio(item) {
+            radioItems.forEach(r => r.classList.remove('selected'));
+            item.classList.add('selected');
+            
+            // Ripple effect
+            const ripple = document.createElement('div');
+            ripple.className = 'radio-ripple';
+            ripple.style.left = '20px';
+            ripple.style.top = '50%';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            item.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Button ripple
+        function buttonRipple(btn) {
+            const ripple = document.createElement('div');
+            ripple.className = 'btn-ripple';
+            const rect = btn.getBoundingClientRect();
+            ripple.style.left = (rect.width / 2) + 'px';
+            ripple.style.top = (rect.height / 2) + 'px';
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        }
+
+        // Reset form
+        function resetForm() {
+            textInput.value = '';
+            textInput.classList.remove('active');
+            radioItems.forEach(r => r.classList.remove('selected'));
+            submitBtn.classList.remove('success');
+            submitBtn.querySelector('span').textContent = 'Submit';
+        }
+
+        // Main automation loop
+        async function automationCycle() {
+            while (true) {
+                resetForm();
+                
+                // Wait before starting
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Step 1: Move to text input and type
+                await moveTo(textInput);
+                await clickAt(textInput);
+                await new Promise(resolve => setTimeout(resolve, 300));
+                await typeText(textInput, 'Hello World!');
+                
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                // Step 2: Select random radio
+                const randomIndex = Math.floor(Math.random() * radioItems.length);
+                const selectedRadio = radioItems[randomIndex];
+                
+                await moveTo(selectedRadio);
+                await clickAt(selectedRadio);
+                selectRadio(selectedRadio);
+                
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                // Step 3: Click submit
+                await moveTo(submitBtn);
+                await clickAt(submitBtn);
+                submitBtn.classList.add('clicking');
+                buttonRipple(submitBtn);
+                
+                await new Promise(resolve => setTimeout(resolve, 200));
+                submitBtn.classList.remove('clicking');
+                submitBtn.classList.add('success');
+                submitBtn.querySelector('span').textContent = '✓ Submitted!';
+                
+                // Wait before next cycle
+                await new Promise(resolve => setTimeout(resolve, 2000));
+            }
+        }
+
+        // Start animation
+        automationCycle();
+    </script>
+</body>
+</html>
