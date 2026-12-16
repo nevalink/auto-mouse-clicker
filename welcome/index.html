@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,7 +25,6 @@
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -290,8 +288,27 @@
             }
         }
     </style>
+<!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '1507545123968620');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->    
 </head>
 <body>
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1507545123968620&ev=PageView&noscript=1"/>
+</noscript>
     <!-- Background Decorations -->
     <div class="bg-decoration"></div>
     <div class="bg-decoration"></div>
@@ -301,30 +318,27 @@
         <!-- Header -->
         <header class="header">
             <h1 class="main-title">
-                Auto Mouse Clicker Installed! <span class="checkmark">✅</span>
+                Auto Mouse Clicker Installed!<span class="checkmark">✅</span>
             </h1>
         </header>
 
         <!-- Step 1 -->
         <div class="step">
             <p class="step-title">
-                To start using Auto Mouse Clicker, <span class="bold">click the puzzle piece <span class="highlight">1</span></span> in the top-right corner of your browser, then <span class="bold">click the little pin <span class="highlight">2</span></span> to keep the extension visible:
+                To start using the Auto Mouse Clicker, <span class="bold">click the icon <span class="highlight">1</span></span> in the top-right corner of your browser  and <span class="bold">start automation</span> <span class="bold">
             </p>
             <div class="image-container">
                 <img src="welcome1.png" alt="Pin the extension" class="step-image">
             </div>
         </div>
 
-        <!-- Step 2 -->
-        <div class="step">
-            <p class="step-title">
-                <span class="bold">Click the extension icon <span class="highlight">3</span></span> on any page, and you're ready to go:
-            </p>
-            <div class="image-container">
-                <img src="welcome2.png" alt="Click the extension icon" class="step-image">
-            </div>
-        </div>
-
+        
     </div>
+    <script>
+fbq('track', 'Purchase', {
+  value: 1.00,
+  currency: 'USD'
+});
+</script>
 </body>
 </html>
